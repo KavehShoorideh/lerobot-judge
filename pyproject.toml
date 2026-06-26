@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot-judge"
+version = "0.1.0"
+description = "Success-signal evaluation for robot policies: VLM judging, human labelling, calibration, and audited comparison"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+vlm = ["torch", "transformers", "pillow", "qwen-vl-utils"]
+dev = ["pytest>=8", "pytest-cov", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: Monte-Carlo / long-running statistical tests"]
+
+[tool.ruff]
+line-length = 100
